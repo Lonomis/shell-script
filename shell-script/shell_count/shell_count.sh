@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 
-numArgs="$#"
 file="${1:-/etc/passwd}"
 
-if [[ ! -f $file ]]; then echo 'Not a file: ${file}'>&2; exit 1; fi
+if [[ ! -f $file ]]; then echo "Not a file: $file">&2; exit 1; fi
 
 printf "==================================\n"
 printf "\tShell Count\n"
