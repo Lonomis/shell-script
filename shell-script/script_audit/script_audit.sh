@@ -7,11 +7,11 @@ declare -i scriptCount
 
 permReg="[2367]$"
 
-if [[ $# -ne "1" ]]; then log_err "Usage: ${0##*/} ${1:-DIR}">&2; exit 1; fi
-if [[ ! -d $1 ]]; then log_err "Not a directory: ${1:-DIR}">&2; exit 1; fi
+if [[ $# -ne "1" ]]; then log_err "Usage: ${0##*/} DIR"; exit 1; fi
+if [[ ! -d $1 ]]; then log_err "Not a directory: ${1:-DIR}"; exit 1; fi
 
 for file in "${1}"/*; do
-  if [[ -d $file || ! -e $file ]]; then continue; fi
+  if [[ ! -f $file ]]; then continue; fi
   
   error=0
   fileName="${file##*/}"
