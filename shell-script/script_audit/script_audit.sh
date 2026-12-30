@@ -5,6 +5,8 @@
 declare -i problemCount
 declare -i scriptCount
 
+permReg="[2367]$"
+
 if [[ $# -ne "1" ]]; then log_err "Usage: ${0##*/} ${1:-DIR}">&2; exit 1; fi
 if [[ ! -d $1 ]]; then log_err "Not a directory: ${1:-DIR}">&2; exit 1; fi
 
@@ -19,10 +21,9 @@ for file in "${1}"/*; do
   
   (( scriptCount++ ))
   filePerm="$(stat -c "%a" "${file}")"
-  anyonePerm=$(( filePerm % 10 ))
 
   if [[ ! -x $file ]]; then log_err "FIX ${fileName}: not executable"; (( error++ )); (( problemCount++ )); fi
-  if [[ $anyonePerm -ne "5" && $anyonePerm -ne "1" && $anyonePerm -ne "4" && $anyonePerm -ne "0" ]]; then log_err "FIX ${fileName}: anyone can write (${filePerm})"; (( error++ )); (( problemCount++ )); fi
+  if [[ $filePerm =~ $permReg ]]; then log_err "FIX ${fileName}: anyone can write (${filePerm})"; (( error++ )); (( problemCount++ )); fi
 
   if [[ $error -ne "0" ]]; then continue; fi
 
