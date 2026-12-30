@@ -18,7 +18,7 @@ for file in "${1}"/*; do
   if [[ $fileExt != "sh" ]]; then continue; fi
   
   (( scriptCount++ ))
-  filePerm="$(stat -c "%a" ${file})"
+  filePerm="$(stat -c "%a" "${file}")"
   anyonePerm=$(( filePerm % 10 ))
 
   if [[ ! -x $file ]]; then log_err "FIX ${fileName}: not executable"; (( error++ )); (( problemCount++ )); fi
