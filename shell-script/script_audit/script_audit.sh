@@ -22,7 +22,7 @@ for file in "${1}"/*; do
   anyonePerm=$(( filePerm % 10 ))
 
   if [[ ! -x $file ]]; then log_err "FIX ${fileName}: not executable"; (( error++ )); (( problemCount++ )); fi
-  if [[ $anyonePerm -ne "5" && $anyonePerm -ne "1" && $anyonePerm -ne "4" ]]; then log_err "FIX ${fileName}: anyone can write (${filePerm})"; (( error++ )); (( problemCount++ )); fi
+  if [[ $anyonePerm -ne "5" && $anyonePerm -ne "1" && $anyonePerm -ne "4" && $anyonePerm -ne "0" ]]; then log_err "FIX ${fileName}: anyone can write (${filePerm})"; (( error++ )); (( problemCount++ )); fi
 
   if [[ $error -ne "0" ]]; then continue; fi
 
