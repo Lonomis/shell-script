@@ -21,8 +21,11 @@ while (( round < noOfSubnet )); do
     broadcast=$(( octet + ( groupSize - 1 ) ))
     firstIP=$(( octet + 1 ))
     lastIP=$(( broadcast - 1 ))
+    networkID="192.168.1.${octet}${1}"
     
-    printf "192.168.1.%-3d%s\thosts .%-3d-.%-3d\tbroadcast .%-3d\n" "${octet}" "${1}" "${firstIP}" "${lastIP}" "${broadcast}"
+    printf "%-18s\thosts .%-3d-.%-3d\tbroadcast .%-3d\n" "${networkID}" "${firstIP}" "${lastIP}" "${broadcast}"
 
     (( round++ ))
 done
+
+exit 0
